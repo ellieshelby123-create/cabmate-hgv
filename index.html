@@ -59,6 +59,58 @@ body{background:radial-gradient(ellipse at 12% 0%,#e5eef6 0,transparent 36%),lin
 .induction-check.done .induction-copy strong{color:#176638}
 .induction-check:focus-within{outline:3px solid #17618d35;outline-offset:2px}
 
+
+/* CabMate premium night-haul theme */
+:root{--navy:#06172a;--blue:#087bc0;--pale:#102c45;--ink:#f4f8fc;--muted:#b4c5d5;--line:#31506b;--orange:#ff941f}
+html{background:#061321}
+body{color:#f4f8fc;background:radial-gradient(ellipse at 50% 0%,#173a56 0%,#071a2d 48%,#030d18 100%);min-height:100vh}
+.top{position:relative;isolation:isolate;background:linear-gradient(180deg,#061629 0%,#102f4c 55%,#07182a 100%);border-bottom:3px solid #ff941f;box-shadow:0 7px 28px #0008;padding:24px 18px 22px}
+.top:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 100%,#ff8b1b28,transparent 48%),repeating-linear-gradient(135deg,transparent 0 42px,#ffffff05 43px 44px)}
+.top .brand{max-width:980px}
+.top .eyebrow{color:#ffb34d}
+.top h1{color:#fff;text-shadow:0 3px 14px #000;letter-spacing:-1px}
+.top p{color:#d9e8f5}
+.top-home{background:#09243b;border:1px solid #ffad4b;color:#fff;box-shadow:0 0 15px #ff941f38}
+.wrap{max-width:1000px;padding:18px 15px 36px}
+.notice{background:#152d42;color:#dce9f4;border:1px solid #ff9a2e;border-left:5px solid #ff9a2e;box-shadow:0 5px 20px #0005}
+.search{background:#061a2c;color:#fff;border:2px solid #159be8;border-radius:16px;box-shadow:0 0 0 2px #ff941f50,0 0 22px #0795e933;padding:16px 18px}
+.search::placeholder{color:#b5c8d9}
+.search:focus,.field:focus{outline:3px solid #ff9d3b66;border-color:#ff9d3b}
+.grid{gap:13px}
+.tile{color:#fff;background:linear-gradient(145deg,#12334d 0%,#071a2c 72%);border:1.5px solid #ff9c36;border-radius:18px;box-shadow:0 0 0 1px #ff9c3630,0 6px 18px #0008,inset 0 -4px 0 #ff8d1c;min-height:128px;padding:16px}
+.tile:before{width:auto;height:auto;inset:0;border:0;background:linear-gradient(115deg,#ffffff12,transparent 50%,#ff941f10);pointer-events:none}
+.tile:hover{border-color:#ffc16f;box-shadow:0 0 18px #ff941f55,0 8px 24px #0009}
+.tile strong{color:#fff;font-size:15px;text-shadow:0 2px 6px #000}
+.tile span{color:#d0dfed}
+.tile .num{background:linear-gradient(145deg,#16496a,#071d32);color:#fff;border:1px solid #159be8;box-shadow:0 0 12px #0795e955}
+.panel{background:linear-gradient(145deg,#102c43,#071827);border:1px solid #315a77;color:#f4f8fc;border-radius:17px;box-shadow:0 7px 22px #0007}
+.panel h2{color:#fff}
+.panel h2:before{background:linear-gradient(#ffbd56,#ff7817);box-shadow:0 0 10px #ff941f88}
+.muted{color:#b5c6d5}
+.item{border-color:#29465e}
+.item strong,.item label{color:#f4f8fc}
+.btn{background:linear-gradient(135deg,#078bd0,#07528c);border:1px solid #1aaaff;color:#fff;box-shadow:0 0 13px #008de544}
+.btn.secondary{background:#0b2941;color:#fff;border:1px solid #ff9c36;box-shadow:0 0 10px #ff941f22}
+.btn.danger{background:#8d2630}
+.field{background:#061a2c;color:#fff;border-color:#3b5b75}
+.field::placeholder{color:#93a9bb}
+.back{background:#0d2a43;color:#ffb34d;border:1px solid #ff9c36;padding:9px 13px}
+.result{background:linear-gradient(110deg,#10344e,#0a2238);border:1px solid #167db6;border-left:4px solid #ff9c36;color:#f5f8fc}
+.pill{background:#0b3b5c;color:#8ed5ff;border:1px solid #147db6}
+.footer{color:#8fa6b9}
+.quicklinks{background:#071c30;border:1px solid #ff9c36;border-radius:18px;box-shadow:0 0 18px #ff941f2b}
+.quicklinks a{color:#8ed8ff}
+.induction-progress{background:#0c2940;border-color:#31536d}
+.induction-progress-top{color:#f3f8fc}
+.induction-track{background:#203d54}
+.induction-check{background:#0b2439;border-color:#3c607a}
+.induction-copy strong{color:#fff}
+.induction-copy small{color:#b8cad9}
+.induction-check.done{background:#0d3829;border-color:#25bd70;box-shadow:inset 4px 0 #25bd70,0 0 12px #20b76b25}
+.induction-check.done .induction-copy strong{color:#a7f2c6}
+.induction-check.done .induction-tick{background:#159d59;border-color:#49db8d;color:#fff}
+@media(max-width:520px){.top{padding:20px 14px 18px}.top h1{font-size:26px}.wrap{padding:14px 11px 28px}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{min-height:130px;padding:12px}.tile strong{font-size:13px}.tile span{font-size:11px}.panel{padding:15px}.row .btn{flex:1 1 100%}}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="eyebrow">CABMATE HGV • DRIVER HANDBOOK</div><h1>CabMate HGV</h1><p>Practical reminders, checklists and everyday tools</p><button class="top-home" onclick="goHome()" aria-label="Return to main menu">⌂ Home</button></div></header>
 <main class="wrap"><div class="notice"><strong>Important:</strong> This is a learning aid, not a substitute for driver training, your vehicle handbook, current law or your operator's procedures. For urgent situations, follow your operator's emergency process. If unsure, stop safely and ask.</div>

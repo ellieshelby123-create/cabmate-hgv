@@ -1,0 +1,18 @@
+{
+  "name": "CabMate HGV — New Driver Handbook",
+  "short_name": "CabMate HGV",
+  "description": "Interactive UK HGV new-driver handbook and cab-side reference",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#10243a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

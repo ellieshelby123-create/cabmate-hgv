@@ -145,6 +145,27 @@ body{color:#f4f8fc;background:radial-gradient(ellipse at 50% 0%,#173a56 0%,#071a
   .top{min-height:330px!important;background-position:center 12%!important}
 }
 
+
+/* Final hero framing: bring the trucks into view on desktop and mobile */
+@media(min-width:601px){
+  .top{
+    height:420px!important;
+    min-height:420px!important;
+    max-height:420px!important;
+    background-size:cover!important;
+    background-position:center 38%!important;
+  }
+}
+@media(max-width:600px){
+  .top{
+    height:285px!important;
+    min-height:285px!important;
+    max-height:285px!important;
+    background-size:100% auto!important;
+    background-position:center 18%!important;
+  }
+}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="eyebrow">CABMATE HGV • DRIVER HANDBOOK</div><h1>CabMate HGV</h1><p>Practical reminders, checklists and everyday tools</p><button class="top-home" onclick="goHome()" aria-label="Return to main menu">⌂ Home</button></div></header>
 <main class="wrap"><div class="notice"><strong>Important:</strong> This is a learning aid, not a substitute for driver training, your vehicle handbook, current law or your operator's procedures. For urgent situations, follow your operator's emergency process. If unsure, stop safely and ask.</div>

@@ -120,6 +120,31 @@ body{color:#f4f8fc;background:radial-gradient(ellipse at 50% 0%,#173a56 0%,#071a
 .top-home{position:absolute;right:0;top:0;z-index:2;background:#06172ad9;border:1px solid #ffad4b;color:#fff}
 @media(max-width:600px){.top{min-height:330px;background-position:center 25%}.top .brand{min-height:285px}.top-home{top:4px;right:2px}}
 
+
+/* Mobile hero correction: crop the poster to the truck photograph only */
+@media(max-width:600px){
+  .top{
+    height:250px!important;
+    min-height:250px!important;
+    max-height:250px!important;
+    padding:0!important;
+    align-items:flex-end!important;
+    background-size:100% auto!important;
+    background-position:center top!important;
+    background-repeat:no-repeat!important;
+  }
+  .top .brand{
+    min-height:0!important;
+    height:100%!important;
+    align-items:flex-end!important;
+    padding:0 14px 12px!important;
+  }
+  .top-home{top:10px!important;right:10px!important}
+}
+@media(min-width:601px){
+  .top{min-height:330px!important;background-position:center 12%!important}
+}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="eyebrow">CABMATE HGV • DRIVER HANDBOOK</div><h1>CabMate HGV</h1><p>Practical reminders, checklists and everyday tools</p><button class="top-home" onclick="goHome()" aria-label="Return to main menu">⌂ Home</button></div></header>
 <main class="wrap"><div class="notice"><strong>Important:</strong> This is a learning aid, not a substitute for driver training, your vehicle handbook, current law or your operator's procedures. For urgent situations, follow your operator's emergency process. If unsure, stop safely and ask.</div>

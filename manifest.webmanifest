@@ -1,7 +1,7 @@
 {
-  "name": "CabMate HGV — New Driver Handbook",
+  "name": "CabMate HGV — Driver Tools, Diary & Knowledge",
   "short_name": "CabMate HGV",
-  "description": "Interactive UK HGV new-driver handbook and cab-side reference",
+  "description": "HGV driver tools, daily diary, summaries and practical cab-side knowledge",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

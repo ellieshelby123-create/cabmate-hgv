@@ -168,9 +168,50 @@ body{color:#f4f8fc;background:radial-gradient(ellipse at 50% 0%,#173a56 0%,#071a
 
 
 /* CabMate three-part home */
-.app-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 14px;position:sticky;top:104px;z-index:4;background:#f4f7fa;padding:5px 0}
-.app-nav button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:11px;padding:11px 6px;font-weight:800;font-size:13px}
-.app-nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.app-nav{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  margin:0 0 16px;
+  position:sticky;
+  top:10px;
+  z-index:4;
+  padding:6px;
+  background:linear-gradient(135deg,#102f4a 0%,#07182a 100%);
+  border:1px solid #31536d;
+  border-radius:16px;
+  box-shadow:0 8px 22px #0007,inset 0 1px #ffffff12;
+  backdrop-filter:blur(12px);
+}
+.app-nav button{
+  min-width:0;
+  border:1px solid transparent;
+  background:transparent;
+  color:#c5d5e2;
+  border-radius:11px;
+  padding:12px 7px;
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:.1px;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.app-nav button:hover:not(.active){
+  background:#ffffff0d;
+  border-color:#ffffff20;
+  color:#fff;
+}
+.app-nav button.active{
+  background:linear-gradient(135deg,#0b83bd 0%,#075184 100%);
+  color:#fff;
+  border-color:#ffad4b;
+  box-shadow:0 0 0 1px #ff941f25,0 4px 12px #0005,inset 0 1px #ffffff35;
+}
+.app-nav button:focus-visible{
+  outline:3px solid #ffc16f;
+  outline-offset:2px;
+}
 .app-view{display:block}
 .hero-panel{background:linear-gradient(135deg,#10243a,#1e5a83);color:#fff;border-radius:16px;padding:19px;margin:0 0 13px}
 .hero-panel h2{font-size:23px;margin:0 0 5px}
@@ -186,7 +227,7 @@ body{color:#f4f8fc;background:radial-gradient(ellipse at 50% 0%,#173a56 0%,#071a
 .diary-entry h3{margin:0 0 4px;color:var(--navy)}
 .summary-box{white-space:pre-wrap;background:#eef4f8;border-radius:10px;padding:12px;font-size:13px;margin:10px 0}
 .diary-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
-@media(max-width:520px){.app-nav{top:100px}.app-nav button{font-size:12px;padding:10px 3px}.form-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.app-nav{top:8px;gap:4px;padding:5px;border-radius:14px}.app-nav button{font-size:11px;padding:11px 2px}.form-grid{grid-template-columns:1fr}}
 
 /* Working compact menu for phones */
 .brand{padding-left:54px}

@@ -13,7 +13,7 @@ permissions:
 
 # Never cancel an active Pages deployment; allow the next one to queue.
 concurrency:
-  group: "pages"
+  group: "cabmate-pages-v2"
   cancel-in-progress: false
 
 jobs:

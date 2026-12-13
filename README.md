@@ -3,16 +3,16 @@
 A mobile-first cab-side companion for UK HGV drivers, organised around three areas:
 
 - **Driver Tools:** walkaround checklist, reversing guidance, unit converter and drivers' hours quick reference.
-- **Driver Diary:** record a shift, vehicle/trailer, times, route/work, odometer readings, deliveries, breaks and follow-up issues. CabMate generates a daily summary, totals recent mileage and deliveries, and exports entries to CSV.
+- **Driver Diary:** record each shift, vehicle/trailer, times, route/work, odometer readings, deliveries, breaks and follow-up issues. CabMate generates a daily summary, totals recent mileage and deliveries, and exports entries to CSV.
 - **Driver Knowledge:** searchable reference sections for coupling/uncoupling, vehicle checks, bridge heights, driving rules, reversing, load security, breakdowns, fuel/AdBlue, delivery paperwork and incidents.
 
 ## Privacy and data
 
-Diary entries and company contact details are saved in local browser storage on the device. They are not synchronised to an account or employer. Clearing browser/site data may remove them. Export a CSV backup periodically. Do not use the diary as a replacement for legally required tachograph records, defect reporting systems, timesheets or your operator's approved records.
+Diary entries and company contact details are saved in local browser storage on this device. They are not synchronised to an account or employer. Clearing browser/site data may remove them. Export a CSV backup periodically. Do not use the diary as a replacement for legally required tachograph records, defect reporting systems, timesheets or your operator's approved records.
 
 ## Publish with GitHub Pages
 
-A GitHub Actions workflow in `.github/workflows/pages.yml` builds and deploys the repository when changes are pushed to `main`. In **Settings → Pages**, select **GitHub Actions** as the build and deployment source if GitHub asks you to choose one.
+This repository uses the original GitHub Pages branch publishing setup. In **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then Save. GitHub will build and publish updates automatically when changes are pushed to the main branch.
 
 Expected site address:
 

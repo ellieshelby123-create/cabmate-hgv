@@ -187,8 +187,33 @@ body{color:#f4f8fc;background:radial-gradient(ellipse at 50% 0%,#173a56 0%,#071a
 .summary-box{white-space:pre-wrap;background:#eef4f8;border-radius:10px;padding:12px;font-size:13px;margin:10px 0}
 .diary-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
 @media(max-width:520px){.app-nav{top:100px}.app-nav button{font-size:12px;padding:10px 3px}.form-grid{grid-template-columns:1fr}}
+
+/* Working compact menu for phones */
+.brand{padding-left:54px}
+.top-menu-toggle{position:absolute;left:0;top:0;width:42px;height:42px;border:1px solid #ffffff70;border-radius:10px;background:#ffffff18;color:#fff;font-size:25px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.top-menu-toggle:active{background:#ffffff35}
+.top-menu-toggle:focus-visible,.mobile-menu button:focus-visible{outline:3px solid #f6c66b;outline-offset:2px}
+.mobile-menu{position:absolute;left:12px;top:calc(100% + 8px);width:min(270px,calc(100vw - 24px));padding:8px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #06182c35;z-index:20}
+.mobile-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--navy);font:700 15px system-ui;padding:12px;border-radius:9px;cursor:pointer}
+.mobile-menu button:active,.mobile-menu button:focus{background:var(--pale)}
+.mobile-menu .menu-label{padding:7px 12px 3px;color:var(--muted);font-size:10px;letter-spacing:1.2px;font-weight:800}
+@media(max-width:520px){.brand{padding-left:50px;padding-right:82px}.top-menu-toggle{width:40px;height:40px}.mobile-menu{top:calc(100% + 7px)}}
 </style></head><body>
-<header class="top"><div class="brand"><div class="eyebrow">CABMATE HGV • DRIVER HANDBOOK</div><h1>CabMate HGV</h1><p>Practical reminders, checklists and everyday tools</p><button class="top-home" onclick="goHome()" aria-label="Return to main menu">⌂ Home</button></div></header>
+<header class="top" id="cabmateHeader"><div class="brand">
+<button type="button" class="top-menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" onclick="toggleMobileMenu()">&#9776;</button>
+<div class="eyebrow">CABMATE HGV • DRIVER HANDBOOK</div><h1>CabMate HGV</h1><p>Practical reminders, checklists and everyday tools</p><button class="top-home" onclick="goHome()" aria-label="Return to main menu">⌂ Home</button>
+</div>
+<nav id="mobileMenu" class="mobile-menu hidden" aria-label="Quick navigation">
+<div class="menu-label">CABMATE MENU</div>
+<button type="button" onclick="selectMobileMenu('tools')">🚛 Driver Tools</button>
+<button type="button" onclick="selectMobileMenu('diary')">📔 Driver Diary</button>
+<button type="button" onclick="selectMobileMenu('knowledge')">📚 Driver Knowledge</button>
+<div class="menu-label">QUICK ACCESS</div>
+<button type="button" onclick="selectMobileTool('walkaround')">☑️ Walkaround check</button>
+<button type="button" onclick="selectMobileTool('reversing')">↩️ Reversing tips</button>
+<button type="button" onclick="selectMobileTool('converter')">📏 Unit converter</button>
+<button type="button" onclick="selectMobileTool('hours')">⏱️ Drivers’ hours</button>
+</nav></header>
 <main class="wrap"><div class="notice"><strong>Important:</strong> This is a learning aid, not a substitute for driver training, your vehicle handbook, current law or your operator's procedures. For urgent situations, follow your operator's emergency process. If unsure, stop safely and ask.</div>
 
 <nav class="app-nav" id="appNav" aria-label="Main sections">
@@ -260,9 +285,9 @@ function openSection(i){const s=sections[i];document.getElementById('home').clas
 function updateInductionProgress(){const boxes=[...document.querySelectorAll('[data-induction-index]')];const done=boxes.filter(x=>x.checked).length;const pct=Math.round(done/boxes.length*100);const saved={};boxes.forEach(x=>{const n=x.dataset.inductionIndex;saved[n]=x.checked;x.closest('.induction-check').classList.toggle('done',x.checked);x.nextElementSibling.textContent=x.checked?'✓':''});localStorage.setItem('cabmateInductionTicks',JSON.stringify(saved));document.getElementById('inductionCount').textContent=done+' of '+boxes.length+' completed';document.getElementById('inductionPercent').textContent=pct+'%';document.getElementById('inductionBar').style.width=pct+'%'}
 function resetInduction(){if(!confirm('Reset all Section 13 induction ticks?'))return;document.querySelectorAll('[data-induction-index]').forEach(x=>x.checked=false);updateInductionProgress()}
 let activeTab='tools';
-function switchTab(tab){activeTab=tab;['dashboard','diaryView','home','detail','tool'].forEach(id=>document.getElementById(id).classList.add('hidden'));const target={tools:'dashboard',diary:'diaryView',knowledge:'home'}[tab]||'dashboard';document.getElementById(target).classList.remove('hidden');document.querySelectorAll('#appNav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo(0,0);if(tab==='diary'){renderDiaryEntries();if(!document.getElementById('dDate').value)document.getElementById('dDate').value=localDateToday();}}
+function switchTab(tab){closeMobileMenu();activeTab=tab;['dashboard','diaryView','home','detail','tool'].forEach(id=>document.getElementById(id).classList.add('hidden'));const target={tools:'dashboard',diary:'diaryView',knowledge:'home'}[tab]||'dashboard';document.getElementById(target).classList.remove('hidden');document.querySelectorAll('#appNav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo(0,0);if(tab==='diary'){renderDiaryEntries();if(!document.getElementById('dDate').value)document.getElementById('dDate').value=localDateToday();}}
 function goHome(){switchTab(activeTab)}
-function showTool(which){['dashboard','diaryView','home','detail'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('tool').classList.remove('hidden');const el=document.getElementById('toolContent');if(which==='reversing'){el.innerHTML=`<div class="panel"><span class="pill">PRACTICAL REMINDERS</span><h2>Reversing a HGV</h2><p class="muted">A structured reminder for training and site use — not a substitute for assessed reversing training or the site/operator procedure.</p>
+function showTool(which){closeMobileMenu();['dashboard','diaryView','home','detail'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('tool').classList.remove('hidden');const el=document.getElementById('toolContent');if(which==='reversing'){el.innerHTML=`<div class="panel"><span class="pill">PRACTICAL REMINDERS</span><h2>Reversing a HGV</h2><p class="muted">A structured reminder for training and site use — not a substitute for assessed reversing training or the site/operator procedure.</p>
 <h3>Before you move</h3><div class="item"><div><strong>Stop and assess</strong><div>Look at the whole area: bay position, neighbouring vehicles, pedestrians, overhead obstructions, kerbs, posts, slopes and exit route.</div></div></div>
 <div class="item"><div><strong>Get out and look</strong><div>When safely parked and secured, get out to inspect the space and hazards. Repeat as often as needed. Never feel pressured to reverse when you are unsure.</div></div></div>
 <div class="item"><div><strong>Set the vehicle up</strong><div>Where possible, approach square to the bay with enough room to make a controlled turn. Avoid sharp last-second steering and protect the front swing.</div></div></div>
@@ -297,4 +322,11 @@ function fallbackCopy(s){const t=document.createElement('textarea');t.value=s;do
 function showDiarySummary(days){const now=new Date();const since=new Date(now.getFullYear(),now.getMonth(),now.getDate()-days+1);const items=diaryRead().filter(a=>{const d=new Date(a.date+'T00:00:00');return d>=since&&d<=now});const totalMiles=items.reduce((n,a)=>n+(a.miles??0),0);const totalDrops=items.reduce((n,a)=>n+Number(a.drops||0),0);const mileageCount=items.filter(a=>a.miles!==null).length;const shifts=items.length;const text='Last '+days+' days\nDiary entries: '+shifts+'\nTotal recorded mileage: '+(mileageCount?totalMiles+' miles ('+mileageCount+' entries with odometer readings)':'No mileage recorded')+'\nDeliveries/collections recorded: '+totalDrops+'\n\n'+(items.length?items.map(makeDiarySummary).join('\n\n--------------------\n\n'):'No entries in this period.');document.getElementById('periodSummary').textContent=text}
 function exportDiary(){const entries=diaryRead();if(!entries.length){alert('There are no diary entries to export yet.');return}const cols=['date','vehicle','trailer','start','finish','locations','odoStart','odoEnd','miles','drops','load','work','breaks','issues','notes'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...entries.map(a=>cols.map(k=>q(k==='miles'?a.miles:a[k])).join(','))].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='cabmate-driver-diary.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url)}
 
+
+function toggleMobileMenu(){const menu=document.getElementById('mobileMenu');const btn=document.getElementById('menuToggle');const willOpen=menu.classList.contains('hidden');menu.classList.toggle('hidden',!willOpen);btn.setAttribute('aria-expanded',String(willOpen));btn.setAttribute('aria-label',willOpen?'Close menu':'Open menu')}
+function closeMobileMenu(){const menu=document.getElementById('mobileMenu');const btn=document.getElementById('menuToggle');if(!menu||!btn)return;menu.classList.add('hidden');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu')}
+function selectMobileMenu(tab){closeMobileMenu();switchTab(tab)}
+function selectMobileTool(tool){closeMobileMenu();showTool(tool)}
+document.addEventListener('click',function(event){const header=document.getElementById('cabmateHeader');if(header&&!header.contains(event.target))closeMobileMenu()});
+document.addEventListener('keydown',function(event){if(event.key==='Escape')closeMobileMenu()});
 </script></body></html>
